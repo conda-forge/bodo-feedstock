@@ -8,8 +8,6 @@ package:
 source:
   url: https://github.com/bodo-ai/Bodo/archive/refs/tags/{{ version }}.zip
   sha256: aa75d549649352f6ac7bd1664d56879f66a99e0f2ec43beac485686f32c9b82b
-  patches:
-    - patches/fix-arrow-s3-version.patch
 
 build:
   skip: true  # [py>314 and (libarrow == '23.0' or libarrow == '24.0')]
@@ -85,13 +83,14 @@ requirements:
     - cloudpickle >=3.0
     - psutil
     - pytz
+    - packaging
 
   # run_constrained means these packages are not required deps
   # but will restrict them if they are present in the conda env.
   run_constrained:
     - s3fs >=2022.1.0
     - adlfs >=2022.1.0
-    - pyiceberg >=0.9
+    - pyiceberg >=0.12
 
 test:
   source_files:
