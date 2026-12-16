@@ -15,7 +15,7 @@ cxx_compiler:
 cxx_compiler_version:
 - '2022'
 impi_devel:
-- 2021.16.0
+- 2021.19.0
 libarrow:
 - '24.0'
 libboost_devel:
